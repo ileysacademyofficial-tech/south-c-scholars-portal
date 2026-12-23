@@ -8,7 +8,8 @@ import Photo from "@/components/site/Photo";
 import Reveal from "@/components/site/Reveal";
 import { ILLUSTRATIVE, realOrAny } from "@/lib/imagery";
 import { listPublished } from "@/lib/server-fns";
-import { ASSETS, TERMS, waLink } from "@/lib/school";
+import { ASSETS, TERMS } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 export const Route = createFileRoute("/_site/admissions")({
   loader: () => listPublished({ data: { kinds: ["photo"] } }),
@@ -26,6 +27,7 @@ const REQUIREMENTS = ["Birth certificate or birth notification", "Previous schoo
 const NUM = ["bg-navy text-navy-foreground", "bg-accent text-accent-foreground", "bg-primary text-primary-foreground", "bg-navy text-navy-foreground"];
 
 function Admissions() {
+  const site = useSite();
   const photos = Route.useLoaderData();
   const side = realOrAny(photos, ["admissions-side"], { src: ILLUSTRATIVE.classroom, alt: "Illustration of pupils learning together with their teacher" }, [ASSETS.campus]);
   return (
@@ -109,7 +111,7 @@ function Admissions() {
             <div className="mt-6 flex flex-col gap-4 rounded-3xl bg-background p-6 md:flex-row md:items-center md:justify-between md:p-8">
               <p className="max-w-xl text-muted-foreground">The school calendar is confirmed by the office each term. Ask us for the current opening and closing dates.</p>
               <Button asChild variant="outline" className="h-11 w-fit rounded-full px-6 text-navy hover:bg-secondary hover:text-navy">
-                <a href={waLink("Assalamu alaikum, please share the opening and closing dates for this term at ILEYS Academy.")} target="_blank" rel="noreferrer">Ask for term dates</a>
+                <a href={site.waLink("Assalamu alaikum, please share the opening and closing dates for this term at ILEYS Academy.")} target="_blank" rel="noreferrer">Ask for term dates</a>
               </Button>
             </div>
           )}

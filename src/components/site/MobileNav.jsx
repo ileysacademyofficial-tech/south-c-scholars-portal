@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Lock, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { NAV, SCHOOL, waLink } from "@/lib/school";
+import { NAV } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 export default function MobileNav({ onClose }) {
+  const site = useSite();
   return (
     <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[85px] z-50 overflow-y-auto overscroll-contain bg-background px-5 pb-10 pt-4 lg:hidden">
       <nav className="space-y-1">
@@ -25,7 +27,7 @@ export default function MobileNav({ onClose }) {
           <Link to="/enquire" onClick={onClose}>Enquire about admission</Link>
         </Button>
         <Button asChild size="lg" variant="outline" className="h-12 w-full rounded-full text-navy hover:bg-secondary hover:text-navy">
-          <a href={waLink()} target="_blank" rel="noreferrer">
+          <a href={site.waLink()} target="_blank" rel="noreferrer">
             <MessageCircle className="h-4 w-4" /> WhatsApp us
           </a>
         </Button>
@@ -34,9 +36,11 @@ export default function MobileNav({ onClose }) {
             <Lock className="h-4 w-4" /> Admin Login
           </Link>
         </Button>
-        <a href={`tel:${SCHOOL.phones[0].tel}`} className="flex items-center justify-center gap-2 pt-2 text-sm text-muted-foreground">
-          <Phone className="h-4 w-4" /> {SCHOOL.phones[0].display}
-        </a>
+        {site.phones[0] && (
+          <a href={`tel:${site.phones[0].tel}`} className="flex items-center justify-center gap-2 pt-2 text-sm text-muted-foreground">
+            <Phone className="h-4 w-4" /> {site.phones[0].display}
+          </a>
+        )}
       </div>
     </div>
   );

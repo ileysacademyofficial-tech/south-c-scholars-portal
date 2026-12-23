@@ -5,7 +5,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { submitEnquiry } from "@/lib/server-fns";
-import { SCHOOL } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 const TYPES = [["admission", "Admission enquiry", "Joining the school"], ["visit", "Book a school visit", "Come and see us"], ["general", "General question", "Anything else"]];
 const GRADES = ["Play Group", "PP1", "PP2", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8"];
@@ -25,6 +25,7 @@ const FIELD = "mt-2 w-full rounded-xl border border-input bg-background px-4 py-
 const LABEL = "text-sm font-medium text-navy";
 
 export default function EnquiryForm({ initialType }) {
+  const SCHOOL = useSite();
   const send = useServerFn(submitEnquiry);
   const [f, setF] = useState({ type: initialType, parent_name: "", phone: "", email: "", child_grade: "", preferred_date: "", message: "" });
   const [state, setState] = useState("idle");
@@ -41,7 +42,7 @@ export default function EnquiryForm({ initialType }) {
       await send({ data: { ...f, parent_name: f.parent_name.trim(), phone: f.phone.trim(), email: f.email.trim(), elapsed_ms: Date.now() - openedAt.current } });
       setState("done");
     } catch (err) {
-      const reach = `call or WhatsApp us on ${SCHOOL.phones[0].display}`;
+      const reach = `call or WhatsApp us on ${SCHOOL.phones[0]?.display ?? "the school office"}`;
       setError(String(err?.message ?? "").includes("TOO_MANY")
         ? `We have already received several enquiries from this number. Please ${reach}.`
         : `We couldn't send your enquiry just now. Please try again in a moment, or ${reach}.`);

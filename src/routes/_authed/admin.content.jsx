@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import ContentForm from "@/components/admin/ContentForm";
+import SiteSettingsForm from "@/components/admin/SiteSettingsForm";
 import SlotStatus from "@/components/admin/SlotStatus";
 import { canPublish } from "@/components/admin/publishRules";
 import { SLOTS } from "@/lib/imagery";
@@ -15,7 +16,7 @@ function ContentAdmin() {
   const [slotFilter, setSlotFilter] = useState(null);
   const [preset, setPreset] = useState(null);
   const scrollTo = (id) => setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-  const { data } = useQuery({ queryKey: ["content"], queryFn: async () => { const { data, error } = await supabase.from("Content").select("*").order("created_date", { ascending: false }).limit(100); if (error) throw error; return data; } });
+  const { data } = useQuery({ queryKey: ["content"], queryFn: async () => { const { data, error } = await supabase.from("Content").select("*").neq("kind", "setting").order("created_date", { ascending: false }).limit(100); if (error) throw error; return data; } });
   const { data: consents } = useQuery({ queryKey: ["consent-rules"], queryFn: async () => { const { data, error } = await supabase.from("MediaConsent").select("id, withdrawn, written_form_received, website, names_achievements_testimonials"); if (error) throw error; return data; } });
   const refresh = () => qc.invalidateQueries({ queryKey: ["content"] });
   const toggle = async (c) => { const { error } = await supabase.from("Content").update({ status: c.status === "published" ? "draft" : "published" }).eq("id", c.id); if (error) alert(error.message); refresh(); };
@@ -23,6 +24,8 @@ function ContentAdmin() {
   return (
     <div>
       <h1 className="text-3xl">Website content</h1>
+      <SiteSettingsForm />
+      <h2 className="mt-12 text-2xl">News, staff and photos</h2>
       <p className="mt-2 text-sm text-muted-foreground">News, staff profiles, achievements, testimonials and photographs. Items identifying a learner cannot be published until written consent is confirmed.</p>
       <SlotStatus
         items={data}

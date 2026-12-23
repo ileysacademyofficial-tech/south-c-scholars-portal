@@ -6,11 +6,13 @@ import { AuthProvider } from "@/lib/AuthContext";
 import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
 import { ASSETS, SCHOOL } from "@/lib/school";
+import { buildSite } from "@/lib/siteSettings";
+import { getSiteSettings } from "@/lib/server-fns";
 
 const FONTS = "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400..700&display=swap";
 
 // schema.org "School" data: what Google uses for the school's knowledge panel and local results.
-const schoolJsonLd = () => ({
+const schoolJsonLd = (site) => ({
   "@context": "https://schema.org",
   "@type": "School",
   name: SCHOOL.name,
@@ -21,16 +23,18 @@ const schoolJsonLd = () => ({
   logo: ASSETS.logo,
   image: ASSETS.campus,
   ...(SCHOOL.siteUrl ? { url: SCHOOL.siteUrl } : {}),
-  telephone: SCHOOL.phones[0].tel,
-  email: SCHOOL.email,
-  address: { "@type": "PostalAddress", streetAddress: "Akiba 2 Estate", addressLocality: "South C, Nairobi", addressCountry: "KE" },
+  telephone: site.phones[0]?.tel,
+  email: site.email,
+  address: { "@type": "PostalAddress", streetAddress: site.address.split(",")[0], addressLocality: "South C, Nairobi", addressCountry: "KE" },
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "16:00" }],
   sameAs: SCHOOL.social,
 });
 
 export const Route = createRootRoute({
+  // The editable site details (Admin > Website content). Every page reads them with useSite().
+  loader: () => getSiteSettings(),
   // Per-page <title>/meta come from each route's head(); this is the shared base.
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -43,7 +47,7 @@ export const Route = createRootRoute({
       { property: "og:image", content: ASSETS.logo },
       { name: "twitter:card", content: "summary" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(schoolJsonLd()) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(schoolJsonLd(buildSite(loaderData))) }],
     // No icon link: the platform adds the app's logo when serving.
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

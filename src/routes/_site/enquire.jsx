@@ -4,7 +4,8 @@ import PageHero from "@/components/site/PageHero";
 import EnquiryForm from "@/components/site/EnquiryForm";
 import Eyebrow from "@/components/site/Eyebrow";
 import Photo from "@/components/site/Photo";
-import { ASSETS, SCHOOL, waLink } from "@/lib/school";
+import { ASSETS } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 export const Route = createFileRoute("/_site/enquire")({
   validateSearch: (s) => ({ type: ["admission", "visit", "general"].includes(s.type) ? s.type : undefined }),
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/_site/enquire")({
 });
 
 function Enquire() {
+  const SCHOOL = useSite();
   const { type } = Route.useSearch();
   return (
     <>
@@ -35,11 +37,11 @@ function Enquire() {
               Our office is open {SCHOOL.officeHours}. Call or message us and we will help directly.
             </p>
             <div className="mt-6 space-y-3">
-              <a href={waLink()} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-[0.9375rem] font-medium transition-colors hover:border-navy/40">
+              <a href={SCHOOL.waLink()} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-[0.9375rem] font-medium transition-colors hover:border-navy/40">
                 <MessageCircle className="h-4 w-4 text-primary" /> WhatsApp us
               </a>
-              <a href={`tel:${SCHOOL.phones[0].tel}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-[0.9375rem] font-medium transition-colors hover:border-navy/40">
-                <Phone className="h-4 w-4 text-primary" /> {SCHOOL.phones[0].display}
+              <a href={`tel:${SCHOOL.phones[0]?.tel}`} className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-[0.9375rem] font-medium transition-colors hover:border-navy/40">
+                <Phone className="h-4 w-4 text-primary" /> {SCHOOL.phones[0]?.display}
               </a>
             </div>
             <Photo

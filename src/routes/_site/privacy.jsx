@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PageHero from "@/components/site/PageHero";
-import { SCHOOL } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 export const Route = createFileRoute("/_site/privacy")({
   head: () => ({ meta: [{ title: "Privacy Policy | ILEYS Academy Integrated School" }, { name: "description", content: "How ILEYS Academy collects, uses, protects and retains personal information under the Kenya Data Protection Act, 2019, and our consent-first approach to learner photographs." }] }),
   component: Privacy,
 });
 
-const CONTACT = `${SCHOOL.email} or ${SCHOOL.phones[0].display}`;
-
-const SECTIONS = [
+const buildSections = (SCHOOL) => {
+  const CONTACT = `${SCHOOL.email}${SCHOOL.phones[0] ? ` or ${SCHOOL.phones[0].display}` : ""}`;
+  return [
   ["Who we are", `${SCHOOL.name}, ${SCHOOL.address}, is the data controller for personal information collected through this website and by the school office. For anything in this policy, contact the school office at ${CONTACT}. We handle personal data in line with the Data Protection Act, 2019 of Kenya.`],
   ["What we collect", "Through this website we collect the details you choose to send in an enquiry: your name, phone number, email address, the class you are interested in, a preferred visit date and your message. For enrolled learners, the school keeps the records needed for education and welfare, and the separate media-consent choices made by parents or guardians."],
   ["Why we use it", "To respond to enquiries and school-visit requests, to manage admissions, and to publish school content only where permission has been given. Our lawful bases are your consent (for example publicity permissions and enquiries you send us), steps taken at your request before admission, and our legal and educational duties to enrolled learners."],
@@ -22,9 +22,11 @@ const SECTIONS = [
   ["How long we keep it", "Enquiries are kept only as long as needed to respond and follow up on admission. Media-consent records are kept while the learner is enrolled, and for as long as any approved material remains published."],
   ["Your rights", `Under the Data Protection Act, 2019 you may ask to know what personal data we hold about you or your child, ask us to correct or delete it, object to certain uses, and withdraw any optional publicity consent at any time. Contact the school office at ${CONTACT}. We will act on withdrawal requests promptly. If you are not satisfied with how we have handled your data, you may complain to the Office of the Data Protection Commissioner of Kenya (www.odpc.go.ke).`],
   ["Changes to this policy", "We may update this policy from time to time. The date below shows when it was last changed."],
-];
+  ];
+};
 
 function Privacy() {
+  const SECTIONS = buildSections(useSite());
   return (
     <>
       <PageHero eyebrow="Privacy" title="Privacy Policy" intro="Protect the child first: we seek permission before publication, and respect every parent's decision." />

@@ -1,10 +1,11 @@
 import { MessageCircle } from "lucide-react";
-import { waLink } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 export default function WhatsAppFab() {
+  const site = useSite();
   return (
     <a
-      href={waLink()}
+      href={site.waLink()}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with the school office on WhatsApp"

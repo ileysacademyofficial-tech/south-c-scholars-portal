@@ -1,11 +1,12 @@
 import { MapPin, Phone, Mail, Clock, Music2, Instagram } from "lucide-react";
-import { SCHOOL } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 const HEADING = "font-heading text-base font-semibold text-navy";
 const ICON = "mt-0.5 h-4 w-4 shrink-0 text-primary";
 const SOCIAL = "flex h-10 w-10 items-center justify-center rounded-full border border-border text-navy transition-colors hover:bg-secondary";
 
 export default function FooterContact() {
+  const SCHOOL = useSite();
   return (
     <>
       <div className="md:col-span-3">

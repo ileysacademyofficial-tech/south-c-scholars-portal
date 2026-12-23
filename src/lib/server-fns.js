@@ -45,3 +45,15 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     }
     return { ok: true };
   });
+
+
+// The editable site details (contact info, headline, announcement...). Public: they are shown to every visitor.
+export const getSiteSettings = createServerFn({ method: "GET" }).handler(async ({ context }) => {
+  const { data, error } = await context.getSupabase().from("Content").select("title, body").eq("kind", "setting").eq("status", "published").limit(100);
+  if (error) {
+    // Fall back to the built-in defaults rather than breaking every page.
+    console.error("getSiteSettings failed:", error.message);
+    return [];
+  }
+  return data;
+});

@@ -14,7 +14,7 @@ export const SCHOOL = {
     { label: "Alternative", display: "+254 716 888 115", tel: "+254716888115" },
   ],
   whatsapp: "254110666412",
-  email: "ileysacademy.office@gmail.com",
+  email: "ileysacademy.official@gmail.com",
   officeHours: "Monday to Friday, 8:00 AM – 4:00 PM",
   schoolHours: "Monday to Friday, reporting 6:30 AM, dismissal 4:00 PM",
   // Pin on the school itself. Once the school's Google Business listing exists, paste its

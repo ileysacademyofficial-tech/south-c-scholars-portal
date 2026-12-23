@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import HeroMosaic from "@/components/site/home/HeroMosaic";
 import { SCHOOL } from "@/lib/school";
+import { headlineParts, useSite } from "@/lib/siteSettings";
 
 const CHIPS = [
   { label: "Academics", to: "/academics", cls: "bg-navy text-navy-foreground" },
@@ -12,6 +13,7 @@ const CHIPS = [
 ];
 
 export default function HomeHero({ photo, secondPhoto }) {
+  const site = useSite();
   return (
     <section className="bg-background pb-14 pt-8 md:pb-20 md:pt-12">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-12 lg:items-center">
@@ -21,10 +23,10 @@ export default function HomeHero({ photo, secondPhoto }) {
             Play Group to Grade 8 · Est. {SCHOOL.established}
           </p>
           <h1 className="mt-6 font-heading text-[clamp(2.6rem,5.5vw,4.25rem)] font-semibold leading-[1.02] text-navy">
-            Excellence through <span className="font-display font-normal italic text-primary">Islam and Discipline.</span>
+            {headlineParts(site.heroHeadline).map(([t, em], i) => (em ? <span key={i} className="font-display font-normal italic text-primary">{t}</span> : t))}
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            An integrated school in South C, Nairobi, uniting the Kenyan Competency-Based Education (CBE) curriculum with a structured Islamic education, from Play Group to Grade 8.
+            {site.heroIntro}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 rounded-full px-7">
@@ -34,10 +36,12 @@ export default function HomeHero({ photo, secondPhoto }) {
               <Link to="/enquire" search={{ type: "visit" }}>Book a school visit</Link>
             </Button>
           </div>
-          <a href={`tel:${SCHOOL.phones[0].tel}`} className="mt-3 inline-flex items-center gap-2 py-2.5 text-sm font-medium text-navy hover:text-primary">
-            <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
-            Call the office: {SCHOOL.phones[0].display}
-          </a>
+          {site.phones[0] && (
+            <a href={`tel:${site.phones[0].tel}`} className="mt-3 inline-flex items-center gap-2 py-2.5 text-sm font-medium text-navy hover:text-primary">
+              <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
+              Call the office: {site.phones[0].display}
+            </a>
+          )}
         </div>
         <HeroMosaic photo={photo} secondPhoto={secondPhoto} />
       </div>

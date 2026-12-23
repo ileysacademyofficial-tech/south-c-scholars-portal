@@ -3,7 +3,7 @@
 // never from the browser or the repository.
 //
 // Required secrets:  RESEND_API_KEY, ENQUIRY_WEBHOOK_SECRET
-// Optional secrets:  ALERT_EMAIL_TO (default ileysacademy.office@gmail.com), ALERT_EMAIL_FROM, SITE_URL,
+// Optional secrets:  ALERT_EMAIL_TO (default ileysacademy.official@gmail.com), ALERT_EMAIL_FROM, SITE_URL,
 //                    WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, ALERT_WHATSAPP_TO, WHATSAPP_TEMPLATE
 //                    (all four WhatsApp values switch the optional WhatsApp alert on)
 
@@ -50,7 +50,7 @@ async function sendEmail(env, fetchFn, mail) {
     headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: env("ALERT_EMAIL_FROM") || "ILEYS Academy Website <onboarding@resend.dev>",
-      to: [env("ALERT_EMAIL_TO") || "ileysacademy.office@gmail.com"],
+      to: [env("ALERT_EMAIL_TO") || "ileysacademy.official@gmail.com"],
       subject: mail.subject,
       html: mail.html,
       text: mail.text,

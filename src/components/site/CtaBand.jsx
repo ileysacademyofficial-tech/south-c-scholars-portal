@@ -2,9 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Photo from "@/components/site/Photo";
-import { ASSETS, waLink } from "@/lib/school";
+import { ASSETS } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 export default function CtaBand() {
+  const site = useSite();
   return (
     <section className="bg-secondary py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -28,7 +30,7 @@ export default function CtaBand() {
                 <Link to="/enquire" search={{ type: "visit" }}>Book a school visit</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-navy-foreground/30 bg-transparent px-6 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
-                <a href={waLink()} target="_blank" rel="noreferrer">
+                <a href={site.waLink()} target="_blank" rel="noreferrer">
                   <MessageCircle className="h-4 w-4" /> WhatsApp us
                 </a>
               </Button>

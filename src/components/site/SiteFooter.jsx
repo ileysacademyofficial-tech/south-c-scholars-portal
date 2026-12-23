@@ -3,10 +3,12 @@ import { Lock } from "lucide-react";
 import BrandStripe from "@/components/site/BrandStripe";
 import FooterContact from "@/components/site/FooterContact";
 import { ASSETS, NAV, SCHOOL } from "@/lib/school";
+import { useSite } from "@/lib/siteSettings";
 
 const LINK = "block py-1.5 transition-colors hover:text-navy";
 
 export default function SiteFooter() {
+  const site = useSite();
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8">
@@ -38,7 +40,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getUTCFullYear()} {SCHOOL.name}, South C, Nairobi
+        © {new Date().getUTCFullYear()} {site.footerText}
         <span aria-hidden="true" className="mx-2">·</span>
         <Link to="/login" className="inline-flex items-center gap-1 font-medium text-navy hover:underline">
           <Lock className="h-3 w-3" aria-hidden="true" />
