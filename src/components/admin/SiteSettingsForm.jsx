@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ALL_FIELDS, DEFAULTS, GROUPS, SETTING_KIND, mergeSettings } from "@/lib/siteSettings";
+import { ALL_FIELDS, DEFAULTS, GROUPS, SETTING_KIND, mergeSettings, parsePin } from "@/lib/siteSettings";
 
 const REQUIRED = new Set(["email", "phone1", "whatsapp", "address", "heroHeadline"]);
 const digits = (s) => s.replace(/\D/g, "");
@@ -20,7 +20,7 @@ function check(f) {
     const v = f[key].trim();
     if (v && (digits(v).length < 9 || digits(v).length > 15)) problems[key] = "Enter a full phone number, with the country code.";
   }
-  if (f.mapsLink.trim() && !/https?:\/\//.test(f.mapsLink)) problems.mapsLink = "Paste the link starting with https://";
+  if (f.mapPin.trim() && !parsePin(f.mapPin)) problems.mapPin = "Paste the two numbers from Google Maps, not a link. Example: " + DEFAULTS.mapPin;
   return problems;
 }
 

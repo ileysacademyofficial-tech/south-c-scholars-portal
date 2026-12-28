@@ -1,5 +1,5 @@
 // Runs before every build: writes public/robots.txt, and public/sitemap.xml when the site's public
-// address is known (VITE_SITE_URL in .env or the environment, e.g. https://www.yourschool.ac.ke).
+// address is known (VITE_SITE_URL in .env or the environment, e.g. https://ileysacademy.co.ke).
 import fs from "node:fs";
 
 const env = Object.fromEntries(

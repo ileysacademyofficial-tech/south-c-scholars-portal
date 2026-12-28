@@ -14,13 +14,14 @@ export const SCHOOL = {
     { label: "Alternative", display: "+254 716 888 115", tel: "+254716888115" },
   ],
   whatsapp: "254110666412",
-  email: "ileysacademy.official@gmail.com",
+  email: "info@ileysacademy.co.ke",
   officeHours: "Monday to Friday, 8:00 AM – 4:00 PM",
   schoolHours: "Monday to Friday, reporting 6:30 AM, dismissal 4:00 PM",
-  // Pin on the school itself. Once the school's Google Business listing exists, paste its
-  // "Embed a map" src URL into mapEmbedUrl for an exact pin.
-  mapQuery: "ILEYS Academy Integrated School, Akiba 2 Estate, South C, Nairobi",
-  mapEmbedUrl: "",
+  // The one map pin ("latitude, longitude"): the Contact page map and "Get directions" both use it.
+  // TEMPORARY: this is Akiba Estate Phase 2, not the school building. Replace it here, or in
+  // Admin > Website content > Map pin (a value saved there wins over this one).
+  mapPin: "-1.3184898, 36.8290282",
+  mapLabel: "Near Akiba Estate Phase 2, South C",
   siteUrl: ((typeof import.meta !== "undefined" && import.meta.env?.VITE_SITE_URL) || "").replace(/\/+$/, ""),
   social: ["https://vm.tiktok.com/ZMDrffKob/", "https://www.instagram.com/ileysacademy.office"],
   established: 2024,
@@ -63,9 +64,6 @@ export const LEADERS = [
 
 export const waLink = (text = "Assalamu alaikum, I would like to enquire about admission at ILEYS Academy.") =>
   `https://wa.me/${SCHOOL.whatsapp}?text=${encodeURIComponent(text)}`;
-
-export const directionsUrl = () =>
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SCHOOL.mapQuery)}`;
 
 export const NAV = [
   { to: "/about", label: "About" },

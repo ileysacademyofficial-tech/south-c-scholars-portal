@@ -8,13 +8,14 @@ import { SCHOOL } from "@/lib/school";
 export const SETTING_KIND = "setting";
 
 export const DEFAULTS = {
-  email: "ileysacademy.official@gmail.com",
+  email: SCHOOL.email,
   phone1: SCHOOL.phones[0].display,
   phone2: SCHOOL.phones[1].display,
   whatsapp: "+" + SCHOOL.whatsapp,
   address: SCHOOL.address,
   landmark: SCHOOL.landmark,
-  mapsLink: "",
+  mapPin: SCHOOL.mapPin,
+  mapLabel: SCHOOL.mapLabel,
   heroHeadline: "Excellence through *Islam and Discipline.*",
   heroIntro: "An integrated school in South C, Nairobi, uniting the Kenyan Competency-Based Education (CBE) curriculum with a structured Islamic education, from Play Group to Grade 8.",
   aboutText: `Established in ${SCHOOL.established}, ${SCHOOL.name} in South C, Nairobi, offers the Kenyan Competency-Based Education (CBE) curriculum together with a structured Islamic education programme.`,
@@ -23,7 +24,7 @@ export const DEFAULTS = {
 };
 
 // Fields that may be left empty on purpose (everything else falls back to its default when empty).
-const OPTIONAL = new Set(["mapsLink", "announcement"]);
+const OPTIONAL = new Set(["mapLabel", "announcement"]);
 
 // How the admin form is laid out. type: text | textarea | email | tel | url
 export const GROUPS = [
@@ -36,7 +37,8 @@ export const GROUPS = [
   { title: "Location", note: "Shown on the Contact page and in the footer.", fields: [
     { key: "address", label: "Physical address", type: "text" },
     { key: "landmark", label: "Landmark note", type: "text", hint: "Example: Near Masjid Noor, South C" },
-    { key: "mapsLink", label: "Google Maps link", type: "url", hint: "In Google Maps press Share and copy the link. To show an exact pin on the Contact page, use Share, then Embed a map, and paste the whole code or its link here. Leave empty to search for the school by name." },
+    { key: "mapPin", label: "Map pin", type: "text", hint: `Moves both the Contact page map and the Get directions link. In Google Maps, right-click the building (press and hold on a phone) and copy the two numbers, e.g. ${SCHOOL.mapPin}.` },
+    { key: "mapLabel", label: "Map label", type: "text", hint: "The words under the map. Change this when you change the pin." },
   ] },
   { title: "Homepage", note: "The big words at the top of the home page.", fields: [
     { key: "heroHeadline", label: "Homepage headline", type: "text", hint: "Put a star on each side of the words you want in green italics, e.g. Excellence through *Islam and Discipline.*" },
@@ -70,15 +72,17 @@ export function whatsappNumber(raw) {
   return d.length === 10 && d.startsWith("0") ? "254" + d.slice(1) : d;
 }
 
-// A pasted <iframe ...> snippet or a plain link -> the link inside it.
-const linkIn = (s) => (/src=["']([^"']+)["']/.exec(s)?.[1] ?? s).trim();
+// "-1.3184898, 36.8290282" -> "-1.3184898,36.8290282"; anything that is not a real coordinate pair -> null.
+export function parsePin(raw) {
+  const m = /^\s*\(?\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*\)?\s*$/.exec(raw ?? "");
+  return m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180 ? `${m[1]},${m[2]}` : null;
+}
 
 // Everything the pages need, derived from the saved text.
 export function buildSite(rows) {
   const s = mergeSettings(rows);
-  const maps = linkIn(s.mapsLink);
+  const pin = encodeURIComponent(parsePin(s.mapPin) ?? parsePin(DEFAULTS.mapPin));
   const wa = whatsappNumber(s.whatsapp);
-  const query = [SCHOOL.name, s.address].filter(Boolean).join(", ");
   return {
     ...SCHOOL,
     email: s.email,
@@ -94,12 +98,10 @@ export function buildSite(rows) {
     aboutText: s.aboutText,
     announcement: s.announcement,
     footerText: s.footerText,
-    mapsLink: maps,
-    mapEmbedUrl: maps.includes("/maps/embed") || maps.includes("output=embed") ? maps : "",
-    mapQuery: query,
+    mapLabel: s.mapLabel,
     waLink: (text = "Assalamu alaikum, I would like to enquire about admission at ILEYS Academy.") => `https://wa.me/${wa}?text=${encodeURIComponent(text)}`,
-    directionsUrl: maps && !maps.includes("/maps/embed") ? maps : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`,
-    embedUrl: maps.includes("/maps/embed") || maps.includes("output=embed") ? maps : `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`,
+    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${pin}`,
+    embedUrl: `https://www.google.com/maps?q=${pin}&z=17&output=embed`,
   };
 }
 

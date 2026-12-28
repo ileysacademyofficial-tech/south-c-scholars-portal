@@ -87,6 +87,12 @@ function Contact() {
             loading="lazy"
             src={SCHOOL.embedUrl}
           />
+          {SCHOOL.mapLabel && (
+            <p className="mt-3 flex gap-2.5 text-sm text-muted-foreground">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              {SCHOOL.mapLabel}
+            </p>
+          )}
         </div>
       </section>
     </>

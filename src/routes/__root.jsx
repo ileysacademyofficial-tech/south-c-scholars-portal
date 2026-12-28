@@ -34,7 +34,10 @@ export const Route = createRootRoute({
   // The editable site details (Admin > Website content). Every page reads them with useSite().
   loader: () => getSiteSettings(),
   // Per-page <title>/meta come from each route's head(); this is the shared base.
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, matches }) => {
+    // Each page's own address on the official domain, whichever domain it was opened from.
+    const pageUrl = SCHOOL.siteUrl && SCHOOL.siteUrl + (matches.at(-1).pathname.replace(/\/+$/, "") || "/");
+    return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -45,17 +48,20 @@ export const Route = createRootRoute({
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_KE" },
       { property: "og:image", content: ASSETS.logo },
+      ...(pageUrl ? [{ property: "og:url", content: pageUrl }] : []),
       { name: "twitter:card", content: "summary" },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(schoolJsonLd(buildSite(loaderData))) }],
     // No icon link: the platform adds the app's logo when serving.
     links: [
+      ...(pageUrl ? [{ rel: "canonical", href: pageUrl }] : []),
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: FONTS },
       { rel: "stylesheet", href: appCss },
     ],
-  }),
+    };
+  },
   errorComponent: DefaultCatchBoundary,
   notFoundComponent: () => <NotFound />,
   shellComponent: RootDocument,

@@ -31,8 +31,8 @@ npx supabase secrets set RESEND_API_KEY=re_xxxxxxxx ENQUIRY_WEBHOOK_SECRET=<the 
 | `RESEND_API_KEY` | yes | Resend API key |
 | `ENQUIRY_WEBHOOK_SECRET` | yes | Shared secret; the webhook must send it in the `x-webhook-secret` header |
 | `ALERT_EMAIL_TO` | no | Recipient. Default `ileysacademy.official@gmail.com` |
-| `ALERT_EMAIL_FROM` | no | Sender, e.g. `ILEYS Academy <alerts@yourdomain.ac.ke>`. Default is Resend's test sender |
-| `SITE_URL` | no | e.g. `https://www.yourschool.ac.ke`; adds an "Open the admin area" link to the email |
+| `ALERT_EMAIL_FROM` | no | Sender, e.g. `ILEYS Academy <alerts@ileysacademy.co.ke>`. Default is Resend's test sender |
+| `SITE_URL` | no | e.g. `https://ileysacademy.co.ke`; adds an "Open the admin area" link to the email |
 
 These live in Supabase, not in `.env` and not in the repository.
 

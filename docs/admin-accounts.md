@@ -10,8 +10,8 @@ re-check: Dashboard -> Authentication -> Sign In / Providers -> **Allow new user
 
 ## One-time setup for password recovery
 1. **Authentication -> URL Configuration**
-   - Site URL: your real address (e.g. `https://www.yourschool.ac.ke`)
-   - Redirect URLs: add `https://www.yourschool.ac.ke/reset-password` and, for testing, `http://localhost:5173/reset-password`
+   - Site URL: your real address (e.g. `https://ileysacademy.co.ke`)
+   - Redirect URLs: add `https://ileysacademy.co.ke/reset-password` and, for testing, `http://localhost:5173/reset-password`
 2. **Custom SMTP (important).** Supabase's built-in email sender is for testing: it is heavily rate-limited and,
    on a default project, only delivers to your own team's addresses. A second admin outside your Supabase team
    would never receive the recovery email. Set it under **Authentication -> Emails -> SMTP Settings**; with the Resend account from

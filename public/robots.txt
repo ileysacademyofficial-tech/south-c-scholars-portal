@@ -5,4 +5,4 @@ Disallow: /login
 Disallow: /forgot-password
 Disallow: /reset-password
 
-Sitemap: https://www.ileysacademy.ac.ke/sitemap.xml
+Sitemap: https://ileysacademy.co.ke/sitemap.xml
