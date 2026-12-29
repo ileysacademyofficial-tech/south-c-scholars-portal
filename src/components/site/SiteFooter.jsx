@@ -39,7 +39,8 @@ export default function SiteFooter() {
           <FooterContact />
         </div>
       </div>
-      <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">
+      {/* Extra space below on small screens: the fixed 64px "Powered by Netlify" badge would cover Admin Login. */}
+      <div className="border-t border-border pb-20 pt-5 text-center text-xs text-muted-foreground lg:pb-5">
         © {new Date().getUTCFullYear()} {site.footerText}
         <span aria-hidden="true" className="mx-2">·</span>
         <Link to="/login" className="inline-flex items-center gap-1 font-medium text-navy hover:underline">
