@@ -37,7 +37,7 @@ export default function SiteHeader() {
       <BrandStripe />
       <div className="border-b border-border">
         <div className="mx-auto flex h-[78px] max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
-          <Link to="/" className="flex items-center gap-3" onClick={close}>
+          <Link to="/" className="flex shrink-0 items-center gap-3 whitespace-nowrap" onClick={close}>
             <img src={ASSETS.logo} alt="ILEYS Academy crest" className="h-12 w-12 rounded-full object-cover ring-1 ring-border" />
             <span className="leading-tight">
               <span className="block font-heading text-xl font-semibold text-navy">{SCHOOL.short}</span>
@@ -50,7 +50,7 @@ export default function SiteHeader() {
               <Link
                 key={n.to}
                 to={n.to}
-                className="whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5"
+                className="whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5 2xl:px-2.5"
                 activeProps={{ className: "bg-background text-navy shadow-sm" }}
                 inactiveProps={{ className: "text-foreground/75 hover:bg-background/70 hover:text-navy" }}
               >
@@ -60,8 +60,8 @@ export default function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {/* Icon only from xl (so the nav never gets squeezed), with the words from 2xl. */}
-            <Link to="/login" title="Admin Login" onClick={close} className="hidden h-10 items-center gap-1.5 rounded-full px-2.5 text-sm text-muted-foreground transition-colors hover:text-navy xl:inline-flex">
+            {/* Icon only from xl (so the nav never gets squeezed), with the words from 2xl, where the nav links sit closer together to make room. */}
+            <Link to="/login" title="Admin Login" onClick={close} className="hidden h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm text-muted-foreground transition-colors hover:text-navy xl:inline-flex">
               <Lock className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only 2xl:not-sr-only">Admin Login</span>
             </Link>
