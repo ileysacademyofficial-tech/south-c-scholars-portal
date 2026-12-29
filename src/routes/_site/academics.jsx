@@ -5,10 +5,10 @@ import Chip from "@/components/site/Chip";
 import Eyebrow from "@/components/site/Eyebrow";
 import IslamicStudies from "@/components/site/academics/IslamicStudies";
 import { ILLUSTRATIVE, featured, realOrAny } from "@/lib/imagery";
-import { listPublished } from "@/lib/server-fns";
+import { listPublished } from "@/lib/public-data";
 
 export const Route = createFileRoute("/_site/academics")({
-  loader: () => listPublished({ data: { kinds: ["photo"] } }),
+  loader: ({ context }) => listPublished(context.queryClient, ["photo"]),
   head: () => ({ meta: [{ title: "Academics: CBE & Islamic Education | ILEYS Academy, South C" }, { name: "description", content: "Our integrated programme combines the Kenyan Competency-Based Education (CBE) curriculum with structured Islamic studies: Qur'an, Tajweed, Arabic, Fiqh, Hadith, Seerah and Tarbiyah." }] }),
   component: Academics,
 });

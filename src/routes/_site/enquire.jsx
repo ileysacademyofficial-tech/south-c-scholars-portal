@@ -27,7 +27,7 @@ function Enquire() {
 
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-12 md:gap-8 md:px-8 md:py-20">
         <div className="md:col-span-8">
-          <EnquiryForm initialType={type ?? "admission"} />
+          <EnquiryForm initialType={type} />
         </div>
 
         <aside className="md:col-span-4">

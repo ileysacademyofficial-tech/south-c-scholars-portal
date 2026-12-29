@@ -1,10 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { submitEnquiry } from "@/lib/server-fns";
+import { ENQUIRY_MAX, submitEnquiry } from "@/lib/public-data";
 import { useSite } from "@/lib/siteSettings";
 
 const TYPES = [["admission", "Admission enquiry", "Joining the school"], ["visit", "Book a school visit", "Come and see us"], ["general", "General question", "Anything else"]];
@@ -26,11 +25,12 @@ const LABEL = "text-sm font-medium text-navy";
 
 export default function EnquiryForm({ initialType }) {
   const SCHOOL = useSite();
-  const send = useServerFn(submitEnquiry);
-  const [f, setF] = useState({ type: initialType, parent_name: "", phone: "", email: "", child_grade: "", preferred_date: "", message: "" });
+  const [f, setF] = useState({ type: "admission", parent_name: "", phone: "", email: "", child_grade: "", preferred_date: "", message: "" });
   const [state, setState] = useState("idle");
   const [error, setError] = useState("");
   const openedAt = useRef(Date.now());
+  // From ?type= in the link. Applied after loading, because the prerendered page cannot know it.
+  useEffect(() => { if (initialType) setF((now) => ({ ...now, type: initialType })); }, [initialType]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   const submit = async (e) => {
@@ -39,7 +39,7 @@ export default function EnquiryForm({ initialType }) {
     if (issue) { setError(issue); return; }
     setState("sending"); setError("");
     try {
-      await send({ data: { ...f, parent_name: f.parent_name.trim(), phone: f.phone.trim(), email: f.email.trim(), elapsed_ms: Date.now() - openedAt.current } });
+      await submitEnquiry({ ...f, parent_name: f.parent_name.trim(), phone: f.phone.trim(), email: f.email.trim(), elapsed_ms: Date.now() - openedAt.current });
       setState("done");
     } catch (err) {
       const reach = `call or WhatsApp us on ${SCHOOL.phones[0]?.display ?? "the school office"}`;
@@ -83,15 +83,15 @@ export default function EnquiryForm({ initialType }) {
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <div>
           <Label htmlFor="pn" className={LABEL}>Parent / guardian name *</Label>
-          <input id="pn" required value={f.parent_name} onChange={set("parent_name")} className={FIELD} placeholder="Full name" />
+          <input id="pn" required maxLength={ENQUIRY_MAX.parent_name} value={f.parent_name} onChange={set("parent_name")} className={FIELD} placeholder="Full name" />
         </div>
         <div>
           <Label htmlFor="ph" className={LABEL}>Phone number *</Label>
-          <input id="ph" type="tel" required value={f.phone} onChange={set("phone")} className={FIELD} placeholder="07xx xxx xxx" />
+          <input id="ph" type="tel" required maxLength={ENQUIRY_MAX.phone} value={f.phone} onChange={set("phone")} className={FIELD} placeholder="07xx xxx xxx" />
         </div>
         <div>
           <Label htmlFor="em" className={LABEL}>Email</Label>
-          <input id="em" type="email" value={f.email} onChange={set("email")} className={FIELD} placeholder="you@example.com" />
+          <input id="em" type="email" maxLength={ENQUIRY_MAX.email} value={f.email} onChange={set("email")} className={FIELD} placeholder="you@example.com" />
         </div>
         <div>
           <Label htmlFor="gr" className={LABEL}>Class of interest</Label>
@@ -108,7 +108,7 @@ export default function EnquiryForm({ initialType }) {
         )}
         <div className="sm:col-span-2">
           <Label htmlFor="ms" className={LABEL}>Message</Label>
-          <textarea id="ms" rows={4} value={f.message} onChange={set("message")} className={FIELD} placeholder="Tell us anything that would help us respond well." />
+          <textarea id="ms" rows={4} maxLength={ENQUIRY_MAX.message} value={f.message} onChange={set("message")} className={FIELD} placeholder="Tell us anything that would help us respond well." />
         </div>
       </div>
 

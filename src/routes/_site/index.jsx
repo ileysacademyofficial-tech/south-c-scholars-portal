@@ -9,11 +9,11 @@ import LifeStrip from "@/components/site/home/LifeStrip";
 import ValuesSection from "@/components/site/home/ValuesSection";
 import Worlds from "@/components/site/home/Worlds";
 import { ILLUSTRATIVE, anyOr, featured, pickPhotos, realOr } from "@/lib/imagery";
-import { listPublished } from "@/lib/server-fns";
+import { listPublished } from "@/lib/public-data";
 import { ASSETS } from "@/lib/school";
 
 export const Route = createFileRoute("/_site/")({
-  loader: () => listPublished({ data: { kinds: ["photo"] } }),
+  loader: ({ context }) => listPublished(context.queryClient, ["photo"]),
   head: () => ({
     meta: [
       { title: "ILEYS Academy | CBE & Islamic School in South C, Nairobi" },

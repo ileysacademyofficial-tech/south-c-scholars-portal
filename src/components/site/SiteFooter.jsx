@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
 import BrandStripe from "@/components/site/BrandStripe";
@@ -9,6 +10,9 @@ const LINK = "block py-1.5 transition-colors hover:text-navy";
 
 export default function SiteFooter() {
   const site = useSite();
+  // Starts as the year the page was built, to match its HTML, then becomes the real one.
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setYear(new Date().getUTCFullYear()), []);
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8">
@@ -39,9 +43,8 @@ export default function SiteFooter() {
           <FooterContact />
         </div>
       </div>
-      {/* Extra space below on small screens: the fixed 64px "Powered by Netlify" badge would cover Admin Login. */}
-      <div className="border-t border-border pb-20 pt-5 text-center text-xs text-muted-foreground lg:pb-5">
-        © {new Date().getUTCFullYear()} {site.footerText}
+      <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">
+        © {year} {site.footerText}
         <span aria-hidden="true" className="mx-2">·</span>
         <Link to="/login" className="inline-flex items-center gap-1 font-medium text-navy hover:underline">
           <Lock className="h-3 w-3" aria-hidden="true" />

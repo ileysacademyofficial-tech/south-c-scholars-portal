@@ -1,10 +1,8 @@
 import { createStart } from "@tanstack/react-start";
-import { authMiddleware, supabaseRequestMiddleware } from "@/lib/auth-middleware";
 import { errorCaptureFunctionMiddleware, errorCaptureRequestMiddleware } from "@/lib/error-capture";
 
-// Every server function and server route gets `context.getSupabase()`, acting as the visitor.
-// Error capture goes first, so it sees what the other middlewares and the handlers throw.
+// Only used while `npm run build` prerenders the pages: the published site has no server.
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorCaptureRequestMiddleware, supabaseRequestMiddleware],
-  functionMiddleware: [errorCaptureFunctionMiddleware, authMiddleware],
+  requestMiddleware: [errorCaptureRequestMiddleware],
+  functionMiddleware: [errorCaptureFunctionMiddleware],
 }));

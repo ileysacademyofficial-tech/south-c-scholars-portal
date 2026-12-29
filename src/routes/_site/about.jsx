@@ -7,12 +7,12 @@ import Eyebrow from "@/components/site/Eyebrow";
 import Photo from "@/components/site/Photo";
 import Reveal from "@/components/site/Reveal";
 import { ILLUSTRATIVE, realOrAny } from "@/lib/imagery";
-import { listPublished } from "@/lib/server-fns";
+import { listPublished } from "@/lib/public-data";
 import { ASSETS, SCHOOL } from "@/lib/school";
 import { useSite } from "@/lib/siteSettings";
 
 export const Route = createFileRoute("/_site/about")({
-  loader: () => listPublished({ data: { kinds: ["staff", "photo"] } }),
+  loader: ({ context }) => listPublished(context.queryClient, ["staff", "photo"]),
   head: () => ({ meta: [{ title: "About Us | ILEYS Academy Integrated School, South C" }, { name: "description", content: "Learn about ILEYS Academy Integrated School in South C, Nairobi: our motto, vision, mission, core values and leadership." }] }),
   component: About,
 });

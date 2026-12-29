@@ -1,8 +1,0 @@
-[build]
-  command = "npm run build"
-  publish = "dist/client"
-
-# The official public address (sitemap, robots.txt, canonical and sharing tags).
-# This file wins over a VITE_SITE_URL set in the Netlify dashboard.
-[build.environment]
-  VITE_SITE_URL = "https://ileysacademy.co.ke"

@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import base44 from "@base44/vite-plugin";
-import netlify from "@netlify/vite-plugin-tanstack-start";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { PAGES } from "./scripts/pages.mjs";
 
 // Every runtime dependency is bundled at startup, for the browser and the SSR worker: one first imported
 // mid-session makes Vite re-bundle, and a page rendered meanwhile on the server loads a second React.
@@ -25,7 +25,8 @@ const BROWSER_PREBUNDLE = [
 ];
 
 export default defineConfig({
-  // Netlify has no `cloudflare:workers`; Base44's managed error-capture file imports it, so point it at a Node shim.
+  define: { __BUILD_YEAR__: new Date().getUTCFullYear() },
+  // Node has no `cloudflare:workers`; Base44's managed error-capture file imports it, so point it at a shim.
   resolve: { alias: { "cloudflare:workers": fileURLToPath(new URL("./src/lib/shims/cloudflare-workers.js", import.meta.url)) } },
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   environments: {
@@ -43,8 +44,15 @@ export default defineConfig({
       analyticsTracker: true,
       visualEditAgent: true,
     }),
-    tanstackStart({ srcDirectory: "src" }),
-    netlify(),
+    // Static hosting: every public page becomes an HTML file (/about -> about.html), and app.html is the empty
+    // shell that public/.htaccess serves for the admin, sign-in and not-found pages.
+    tanstackStart({
+      srcDirectory: "src",
+      pages: PAGES.map((path) => ({ path })),
+      prerender: { enabled: true, autoStaticPathsDiscovery: false, autoSubfolderIndex: false, crawlLinks: false, failOnError: true },
+      spa: { enabled: true, maskPath: "/login", prerender: { outputPath: "/app" } },
+      sitemap: { enabled: false }, // scripts/generate-seo.mjs writes it
+    }),
     react(),
   ],
 });

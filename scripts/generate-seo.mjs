@@ -1,12 +1,12 @@
 // Runs before every build: writes public/robots.txt, and public/sitemap.xml when the site's public
 // address is known (VITE_SITE_URL in .env or the environment, e.g. https://ileysacademy.co.ke).
 import fs from "node:fs";
+import { PAGES } from "./pages.mjs";
 
 const env = Object.fromEntries(
   (fs.existsSync(".env") ? fs.readFileSync(".env", "utf8") : "").split(/\r?\n/).filter((l) => l.includes("=") && !l.startsWith("#")).map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]),
 );
 const site = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || "").replace(/\/+$/, "");
-const PAGES = ["/", "/about", "/academics", "/admissions", "/fees", "/uniform", "/campus-life", "/news", "/contact", "/enquire", "/privacy"];
 
 fs.mkdirSync("public", { recursive: true });
 const robots = ["User-agent: *", "Allow: /", "Disallow: /admin", "Disallow: /login", "Disallow: /forgot-password", "Disallow: /reset-password", ...(site ? ["", `Sitemap: ${site}/sitemap.xml`] : [])];

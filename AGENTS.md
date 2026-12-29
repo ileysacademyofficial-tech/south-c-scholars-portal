@@ -6,6 +6,10 @@ This is a Base44 app repository built with **TanStack Start** (React 19, plain J
 
 Start with `README.md` for local setup and the publish workflow.
 
+## This Branch: Static Hosting
+
+The `hostiko` branch has no server at run time, and this overrides anything below that says otherwise. Do not add server functions or server routes. Public pages read and write through `src/lib/public-data.js` (public key only) and are prerendered by `npm run build`; see `docs/hostiko.md`.
+
 ## Base44 References
 
 - CLI overview: https://docs.base44.com/developers/references/cli/get-started/overview.md

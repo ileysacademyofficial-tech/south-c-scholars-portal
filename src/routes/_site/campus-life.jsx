@@ -7,10 +7,10 @@ import CampusFacilities from "@/components/site/campus/CampusFacilities";
 import CampusLeadership from "@/components/site/campus/CampusLeadership";
 import CampusSports from "@/components/site/campus/CampusSports";
 import { ILLUSTRATIVE, featured, realOr } from "@/lib/imagery";
-import { listPublished } from "@/lib/server-fns";
+import { listPublished } from "@/lib/public-data";
 
 export const Route = createFileRoute("/_site/campus-life")({
-  loader: () => listPublished({ data: { kinds: ["photo"] } }),
+  loader: ({ context }) => listPublished(context.queryClient, ["photo"]),
   head: () => ({ meta: [{ title: "Campus Life, Facilities & Sports | ILEYS Academy, South C" }, { name: "description", content: "Facilities, sports, clubs and student leadership at ILEYS Academy Integrated School in South C, Nairobi." }] }),
   component: CampusLife,
 });

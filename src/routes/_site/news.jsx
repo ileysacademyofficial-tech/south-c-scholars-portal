@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import Chip from "@/components/site/Chip";
 import PageHero from "@/components/site/PageHero";
 import Photo from "@/components/site/Photo";
-import { listPublished } from "@/lib/server-fns";
+import { listPublished } from "@/lib/public-data";
 
 export const Route = createFileRoute("/_site/news")({
-  loader: () => listPublished({ data: { kinds: ["news", "achievement", "testimonial"] } }),
+  loader: ({ context }) => listPublished(context.queryClient, ["news", "achievement", "testimonial"]),
   head: () => ({ meta: [{ title: "News & Achievements | ILEYS Academy, South C" }, { name: "description", content: "School news, achievements and parent voices from ILEYS Academy Integrated School." }] }),
   component: News,
 });

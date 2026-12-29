@@ -1,0 +1,48 @@
+# ILEYS Academy website on Apache / LiteSpeed. This file must sit in public_html next to index.html.
+Options -Indexes
+DirectoryIndex index.html
+
+# Unknown addresses: the site's own "page not found" page, with a real 404 status.
+ErrorDocument 404 /app.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# One official address: https, without www. (/.well-known is left alone so SSL certificates can renew.)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^www\.ileysacademy\.co\.ke$ [NC]
+RewriteRule ^ https://ileysacademy.co.ke%{REQUEST_URI} [R=301,L]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^ileysacademy\.co\.ke$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://ileysacademy.co.ke%{REQUEST_URI} [R=301,L]
+
+# /about/ and /about.html -> /about
+RewriteCond %{THE_REQUEST} \s/[a-z-]+(/|\.html)[?\s]
+RewriteRule ^(about|academics|admissions|fees|uniform|campus-life|news|contact|enquire|privacy)(/|\.html)$ /$1 [R=301,L]
+
+# Public pages: /about is the file about.html
+RewriteRule ^(about|academics|admissions|fees|uniform|campus-life|news|contact|enquire|privacy)$ $1.html [L]
+
+# Admin and sign-in pages open directly and after a refresh
+RewriteRule ^(admin|admin/.*|login/?|forgot-password/?|reset-password/?)$ app.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+# Pages are always rechecked, so an upload shows at once.
+<FilesMatch "\.(html|xml|txt)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<Files "app.html">
+Header set X-Robots-Tag "noindex, nofollow"
+</Files>
+# Files in /assets have a new name whenever they change, so browsers may keep them.
+<FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2?|png|jpe?g|webp|svg)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>

@@ -36,3 +36,6 @@ supabase/.temp/
 
 # Netlify local build output
 .netlify
+
+# made by npm run zip
+ileys-website.zip

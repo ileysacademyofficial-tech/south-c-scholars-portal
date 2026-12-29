@@ -7,7 +7,7 @@ import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
 import { ASSETS, SCHOOL } from "@/lib/school";
 import { buildSite } from "@/lib/siteSettings";
-import { getSiteSettings } from "@/lib/server-fns";
+import { getSiteSettings } from "@/lib/public-data";
 
 const FONTS = "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400..700&display=swap";
 
@@ -32,7 +32,7 @@ const schoolJsonLd = (site) => ({
 
 export const Route = createRootRoute({
   // The editable site details (Admin > Website content). Every page reads them with useSite().
-  loader: () => getSiteSettings(),
+  loader: ({ context }) => getSiteSettings(context.queryClient),
   // Per-page <title>/meta come from each route's head(); this is the shared base.
   head: ({ loaderData, matches }) => {
     // Each page's own address on the official domain, whichever domain it was opened from.
@@ -52,8 +52,8 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary" },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(schoolJsonLd(buildSite(loaderData))) }],
-    // No icon link: the platform adds the app's logo when serving.
     links: [
+      { rel: "icon", type: "image/jpeg", href: ASSETS.logo },
       ...(pageUrl ? [{ rel: "canonical", href: pageUrl }] : []),
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

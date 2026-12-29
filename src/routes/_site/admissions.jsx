@@ -7,12 +7,12 @@ import Eyebrow from "@/components/site/Eyebrow";
 import Photo from "@/components/site/Photo";
 import Reveal from "@/components/site/Reveal";
 import { ILLUSTRATIVE, realOrAny } from "@/lib/imagery";
-import { listPublished } from "@/lib/server-fns";
+import { listPublished } from "@/lib/public-data";
 import { ASSETS, TERMS } from "@/lib/school";
 import { useSite } from "@/lib/siteSettings";
 
 export const Route = createFileRoute("/_site/admissions")({
-  loader: () => listPublished({ data: { kinds: ["photo"] } }),
+  loader: ({ context }) => listPublished(context.queryClient, ["photo"]),
   head: () => ({ meta: [{ title: "Admissions | ILEYS Academy Integrated School, South C Nairobi" }, { name: "description", content: "Admission at ILEYS Academy is open throughout the year, subject to vacancies. Learn how to enquire, visit and enrol your child." }] }),
   component: Admissions,
 });
