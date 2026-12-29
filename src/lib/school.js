@@ -44,6 +44,31 @@ export const ASSETS = {
   labFilm: r("https://media.base44.com/videos/public/6b1f9ca238d4f4f060edd905/edb27524dbe20d1c74c563759e03c11e_Computer_Lab_Hero.mp4"),
 };
 
+// The fees shown until an admin saves others in Admin > Website content > School fees (a value saved there
+// wins). Each amount is [setting key, class or period, amount]; an amount is a number of shillings or "FREE".
+export const FEES = {
+  year: "2026",
+  brochureYear: "2026",
+  admission: [
+    ["admissionPlayGroup", "Play Group", "FREE"],
+    ["admissionPP1", "PP1", "FREE"],
+    ["admissionPP2", "PP2", "FREE"],
+    ["admissionGrade1Up", "Grade 1 and above", "500"],
+  ],
+  term: [
+    ["termPlayGroup", "Play Group", "30,000"],
+    ["termPP", "PP1 – PP2", "35,000"],
+    ["termGrades1to3", "Grades 1 – 3", "40,000"],
+    ["termGrades4to6", "Grades 4 – 6", "45,000"],
+    ["termGrades7to8", "Grades 7 – 8", "55,000"],
+  ],
+  meals: [
+    ["mealDaily", "Daily", "100"],
+    ["mealMonthly", "Monthly estimate", "2,000"],
+    ["mealTermly", "Termly estimate", "6,000"],
+  ],
+};
+
 // Media showing identifiable learners that is built into the site rather than published from the
 // Content table. It stays hidden until the school holds written website consent for it
 // (record it under Admin > Media consents), then set the flag to true. Better still: upload the

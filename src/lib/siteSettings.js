@@ -1,11 +1,13 @@
 import { useMemo } from "react";
 import { useMatches } from "@tanstack/react-router";
-import { SCHOOL } from "@/lib/school";
+import { ASSETS, FEES, SCHOOL } from "@/lib/school";
 
 // The editable website details. Each one is stored as one row in the Content table:
 // kind = "setting", title = the key below, body = the text the admin typed.
 // To make another thing editable, add it here, to DEFAULTS, and (if you want a box for it) to GROUPS.
 export const SETTING_KIND = "setting";
+
+const AMOUNTS = [...FEES.admission, ...FEES.term, ...FEES.meals];
 
 export const DEFAULTS = {
   email: SCHOOL.email,
@@ -21,12 +23,18 @@ export const DEFAULTS = {
   aboutText: `Established in ${SCHOOL.established}, ${SCHOOL.name} in South C, Nairobi, offers the Kenyan Competency-Based Education (CBE) curriculum together with a structured Islamic education programme.`,
   announcement: "",
   footerText: `${SCHOOL.name}, South C, Nairobi`,
+  feeYear: FEES.year,
+  ...Object.fromEntries(AMOUNTS.map(([key, , amount]) => [key, amount])),
+  brochureUrl: ASSETS.brochure,
+  brochureYear: FEES.brochureYear,
 };
 
 // Fields that may be left empty on purpose (everything else falls back to its default when empty).
 const OPTIONAL = new Set(["mapLabel", "announcement"]);
 
-// How the admin form is laid out. type: text | textarea | email | tel | url
+const amountFields = (rows, prefix) => rows.map(([key, label]) => ({ key, label: `${prefix}: ${label} (KSh)`, type: "amount" }));
+
+// How the admin form is laid out. type: text | textarea | email | tel | url | year | amount | pdf
 export const GROUPS = [
   { title: "Contact details", note: "Shown on the Contact page, the footer, the mobile menu and the Enquire page.", fields: [
     { key: "email", label: "Contact email", type: "email", hint: "Where parents are told to write to you." },
@@ -39,6 +47,14 @@ export const GROUPS = [
     { key: "landmark", label: "Landmark note", type: "text", hint: "Example: Near Masjid Noor, South C" },
     { key: "mapPin", label: "Map pin", type: "text", hint: `Moves both the Contact page map and the Get directions link. In Google Maps, right-click the building (press and hold on a phone) and copy the two numbers, e.g. ${SCHOOL.mapPin}.` },
     { key: "mapLabel", label: "Map label", type: "text", hint: "The words under the map. Change this when you change the pin." },
+  ] },
+  { title: "School fees", columns: true, note: "Shown on the Fees page, with the year also on the home and Admissions pages. Type each amount as a number, e.g. 30,000, or FREE. When the fees change, update the year and all the amounts, then press Save changes once.", fields: [
+    { key: "feeYear", label: "Fee year", type: "year", wide: true, hint: "The year these fees are for, e.g. 2026." },
+    ...amountFields(FEES.admission, "Admission fee"),
+    ...amountFields(FEES.term, "Fees per term"),
+    ...amountFields(FEES.meals, "School meals"),
+    { key: "brochureUrl", label: "Brochure (PDF)", type: "pdf", wide: true, hint: "Choose a new PDF to replace the brochure, then press Save changes." },
+    { key: "brochureYear", label: "Year on the brochure", type: "year", wide: true, hint: "Shown on the download button. Change it only when you upload the brochure for a new year." },
   ] },
   { title: "Homepage", note: "The big words at the top of the home page.", fields: [
     { key: "heroHeadline", label: "Homepage headline", type: "text", hint: "Put a star on each side of the words you want in green italics, e.g. Excellence through *Islam and Discipline.*" },
@@ -78,6 +94,43 @@ export function parsePin(raw) {
   return m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180 ? `${m[1]},${m[2]}` : null;
 }
 
+// "30000", "30,000" or "KSh 30,000" -> "KSh 30,000"; "free" or "0" -> "FREE"; anything else -> null.
+export function formatFee(raw) {
+  const v = String(raw ?? "").trim().replace(/^ksh\.?\s*/i, "");
+  if (/^(free|0)$/i.test(v)) return "FREE";
+  if (!/^(\d{1,7}|\d{1,3}(,\d{3})+)$/.test(v)) return null;
+  const n = Number(v.replaceAll(",", ""));
+  return n ? "KSh " + n.toLocaleString("en-US") : null;
+}
+
+export const isYear = (raw) => /^20\d\d$/.test(String(raw ?? "").trim());
+
+// "Free admission for Play Group to PP2." while that is what the saved admission fees say.
+function freeAdmission(rows) {
+  const free = rows.filter(([, fee]) => fee === "FREE").map(([label]) => label);
+  if (!free.length) return "";
+  if (free.length === rows.length) return "Free admission for all classes.";
+  const unbroken = free.length > 2 && rows.slice(0, free.length).every(([, fee]) => fee === "FREE");
+  return `Free admission for ${unbroken ? `${free[0]} to ${free.at(-1)}` : free.join(" and ")}.`;
+}
+
+function buildFees(s) {
+  const table = (rows) => rows.map(([key, label, amount]) => [label, formatFee(s[key]) ?? formatFee(amount)]);
+  const admission = table(FEES.admission);
+  const term = table(FEES.term);
+  const shillings = (fee) => Number(fee.replace(/\D/g, "")); // "FREE" -> 0
+  return {
+    year: isYear(s.feeYear) ? s.feeYear : FEES.year,
+    admission,
+    term,
+    meals: table(FEES.meals),
+    termFrom: term.map(([, fee]) => fee).reduce((a, b) => (shillings(b) < shillings(a) ? b : a)),
+    freeAdmission: freeAdmission(admission),
+    brochureUrl: /^https:\/\//.test(s.brochureUrl) ? s.brochureUrl : ASSETS.brochure,
+    brochureYear: isYear(s.brochureYear) ? s.brochureYear : FEES.brochureYear,
+  };
+}
+
 // Everything the pages need, derived from the saved text.
 export function buildSite(rows) {
   const s = mergeSettings(rows);
@@ -99,6 +152,7 @@ export function buildSite(rows) {
     announcement: s.announcement,
     footerText: s.footerText,
     mapLabel: s.mapLabel,
+    fees: buildFees(s),
     waLink: (text = "Assalamu alaikum, I would like to enquire about admission at ILEYS Academy.") => `https://wa.me/${wa}?text=${encodeURIComponent(text)}`,
     directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${pin}`,
     embedUrl: `https://www.google.com/maps?q=${pin}&z=17&output=embed`,

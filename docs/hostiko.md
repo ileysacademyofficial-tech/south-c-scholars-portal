@@ -13,7 +13,7 @@ area talk to Supabase straight from the browser with the public key; Supabase's 
 5. Issue the free SSL certificate in DirectAdmin once the domain points at Hostiko.
 
 ## Updates
-- **Changed in the admin area** (news, photos, contact details, map pin): live at once, nothing to upload.
+- **Changed in the admin area** (news, photos, contact details, map pin, school fees, brochure): live at once, nothing to upload.
   Upload a new ZIP now and then so Google's copy of the pages has the latest text too.
 - **Changed in the code**: run `npm install` once, then `npm run zip`. Upload the new `ileys-website.zip` to
   `public_html` and extract it over the old files. Pushing to GitHub does not update Hostiko.
