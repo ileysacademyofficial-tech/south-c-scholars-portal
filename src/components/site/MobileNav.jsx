@@ -4,12 +4,15 @@ import { Button } from "@/components/ui/button";
 import { NAV } from "@/lib/school";
 import { useSite } from "@/lib/siteSettings";
 
+// The phone menu has room for a link that the computer menu does not.
+const LINKS = NAV.flatMap((n) => (n.to === "/fees" ? [n, { to: "/uniform", label: "School Uniform" }] : [n]));
+
 export default function MobileNav({ onClose }) {
   const site = useSite();
   return (
     <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[85px] z-50 overflow-y-auto overscroll-contain bg-background px-5 pb-10 pt-4 lg:hidden">
       <nav className="space-y-1">
-        {NAV.map((n) => (
+        {LINKS.map((n) => (
           <Link
             key={n.to}
             to={n.to}

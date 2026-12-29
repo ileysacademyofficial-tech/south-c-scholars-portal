@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Banknote, CalendarDays, FileText, ArrowUpRight } from "lucide-react";
+import { Banknote, CalendarDays, FileText, Shirt, ArrowUpRight } from "lucide-react";
 import Eyebrow from "@/components/site/Eyebrow";
 import { useSite } from "@/lib/siteSettings";
 
@@ -14,6 +14,7 @@ const items = (fees) => [
     hash: "term-dates",
   },
   { icon: FileText, color: "bg-primary text-primary-foreground", title: "Forms & documents", text: `What to bring when you apply, and the ${fees.brochureYear} brochure.`, to: "/admissions" },
+  { icon: Shirt, color: "bg-navy text-navy-foreground", title: "School uniform", text: "The official uniform for each class.", to: "/uniform" },
 ];
 const CARD = "group flex items-start gap-4 rounded-3xl bg-background p-6 transition-shadow hover:shadow-md";
 
@@ -23,7 +24,7 @@ export default function QuickLinks() {
     <section className="bg-secondary">
       <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-14">
         <Eyebrow>For parents</Eyebrow>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
           {items(fees).map((item) => {
             const inner = (
               <>

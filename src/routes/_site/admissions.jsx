@@ -64,6 +64,9 @@ function Admissions() {
             <Link to="/fees">View {site.fees.year} school fees</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-7 text-navy hover:bg-secondary hover:text-navy">
+            <Link to="/uniform">See the school uniform</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-7 text-navy hover:bg-secondary hover:text-navy">
             <Link to="/enquire">Enquire about admission</Link>
           </Button>
         </div>
